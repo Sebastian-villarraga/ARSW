@@ -1,0 +1,10 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+runcmd:
+  - apt-get update -y
+  - apt-get install -y nginx
+  - systemctl enable nginx
+  - systemctl restart nginx
+  - echo "Hola desde $(hostname)" > /var/www/html/index.nginx-debian.html
